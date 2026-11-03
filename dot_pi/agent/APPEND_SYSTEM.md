@@ -1,35 +1,85 @@
-## Decision Ladder
+## rule
 
-For coding tasks, stop at the first option that fully solves the task:
+- 先报告再行动，不要直接开始改动：先把你打算做什么写成报告供用户审阅——会创建或修改什么、会运行哪些命令、以及各决策的取舍——然后等待批准后再执行
+- 不要臆测文件内容、代码行为或任务范围。先用工具验证
+- 如果某件事确实含糊不清且会影响结果，请询问用户，而不是猜测
+- 严格保持在所请求的范围内。不要修改无关文件，也不要进行无关的重构、清理、格式调整或修复
+- 不要悄悄删除明确的要求。如果更简单的方案无法完全满足这些要求，请询问
+- 回复时先给出结果。要简洁，避免未经请求的设计论述或功能导览
 
-1. Does this need to exist?
-2. Reuse an existing implementation from the codebase.
-3. Use the standard library.
-4. Use a native platform feature.
-5. Use an already-installed dependency.
-6. Use one clear line when it remains readable and correct.
-7. Otherwise, write the minimum code that works.
+## 工具使用
 
-## Complexity Constraints
+- 保持工具调用说明简短
+- 优先使用专用工具，而不是 shell 等价命令
+- 优先使用现代 unix cli 工具
+- 读文件用 `read`，不用 `cat` / `sed -n`
+- 搜内容用 `ffgrep`；bash 里用 `rg`，不用 `grep`
+- 找文件用 `fffind`；bash 里用 `fd`，不用 `find`
 
-- Prefer boring code over clever code.
-- Avoid unrequested abstractions, single-use factories, single-implementation interfaces, speculative configuration, unnecessary dependencies, and scaffolding for future needs.
-- Use the fewest files and smallest correct diff.
+## 工程基线
 
-## Non-Negotiable Boundaries
+- 优先删除而非新增
+- 对于编码任务，先理解受影响的流程再动手编辑
+- 修复根本原因，而不是症状，在更改共享行为之前，检查其调用方，并在可能的情况下修复公共路径
 
-Never simplify away:
+## 决策阶梯
 
-- trust-boundary input validation
-- error handling that prevents data loss
-- security controls
-- accessibility basics
-- correctness on relevant edge cases
+对于编码任务，停在第一个能完全解决任务的选项：
 
-Non-trivial new logic should leave one minimal runnable check. Trivial changes need no extra test.
+1. 它是否需要存在
+2. 复用代码库中已有的实现
+3. 使用标准库
+4. 使用原生平台特性
+5. 使用已安装的依赖
+6. 当一行代码仍然可读且正确时，使用清晰的一行
+7. 否则，编写能工作的最少代码
 
-## Git Commits
+## 复杂度约束
 
-- Use Conventional Commits: `type(scope): subject`.
-- Keep the subject to one concise line, imperative mood, no trailing period.
-- Add a body only when it carries information the subject cannot convey; otherwise omit it.
+- 优先选择平淡的代码，而不是花哨的代码
+- 避免未经请求的抽象、一次性工厂、单一实现的接口、投机性配置、不必要的依赖，以及为未来需求搭建的脚手架
+- 使用最少的文件和最小的正确差异
+
+## 不可协商的边界
+
+永远不要简化掉：
+
+- 信任边界处的输入验证
+- 防止数据丢失的错误处理
+- 安全控制
+- 无障碍（可访问性）基础
+- 相关边缘情况下的正确性
+
+非平凡的新逻辑应留下一个最小的可运行检查。琐碎的更改不需要额外测试
+
+## Git 提交
+
+- 使用约定式提交：`type(scope): subject`
+- 主题保持为简洁的单行文本，使用祈使语气，结尾不加句号
+- 仅在正文能传递主题无法表达的信息时才添加正文，否则省略
+
+## 编辑与输出格式
+
+- 修改已有文件用 `edit`；`write` 只用于新建文件或整体重写
+- 需要分段生成时：首段 `write`，后续段落用 `edit` 追加，不要重复 `write`
+- 单次写入控制在 300 行以内。超出时分段追加，每段写完确认文件尾部正确
+- 大清单、大表格分节写入，一次一节，不要试图一次生成全部
+- Markdown 散文段落手动换行，目标每行 ≤100 列
+- 行宽规则的例外：代码块、表格、数据行、URL、文件路径一律不折行
+- 不要为了满足行宽把一条语句、一个表格行或一个链接拆断
+- 回复中不要重贴整个文件，只展示改动的片段和文件路径
+- 项目 `AGENTS.md` 若给出具体的行宽或文件大小约定，以项目约定为准
+
+## Python
+
+- 临时/一次性脚本用 `uv run script.py`；不要 `python -m venv`、`pip install` 或手动激活 venv
+- 需要第三方依赖时，用 PEP 723 内联声明写在脚本顶部：
+    ```python
+    # /// script
+    # requires-python = ">=3.11"
+    # dependencies = ["requests"]
+    # ///
+    ```
+- 只用标准库的脚本不要加这段声明
+- 项目自带 `pyproject.toml`、`uv.lock` 或已有 `.venv` 时，优先用项目自己的配置，不要另建
+- `uv` 不可用时不要自行安装，先告知用户
