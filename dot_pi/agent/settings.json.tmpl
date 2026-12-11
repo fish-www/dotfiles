@@ -1,0 +1,43 @@
+{
+  "lastChangelogVersion": "1.9.1",
+  "defaultProvider": "deepseek",
+  "defaultModel": "deepseek-flash",
+  "defaultThinkingLevel": "high",
+  "theme": "dark",
+  "packages": [
+    "npm:@narumitw/pi-btw",
+    "npm:@gotgenes/pi-permission-system",
+    "npm:@ff-labs/pi-fff",
+    "npm:pi-context-view",
+    "npm:@narumitw/pi-lsp",
+    "https://github.com/ayghri/i-have-adhd",
+    "npm:pi-subagents"
+  ],
+  "enabledModels": [
+    "deepseek/deepseek-flash",
+    "openai/gpt-6.2-sol"
+  ],
+  "subagents": {
+    "defaultModel": "deepseek/deepseek-flash",
+    "agentOverrides": {
+      "worker": {
+        "model": "openai/gpt-6.2-sol"
+      },
+      "reviewer": {
+        "model": "openai/gpt-6.2-sol"
+      },
+      "oracle": {
+        "model": "openai/gpt-6.2-sol"
+      },
+      "evidence-auditor": {
+        "model": "openai/gpt-6.2-sol"
+      }
+    }
+  },
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "27.0.1",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0"
+  },
+  "deviceId": "{{ .deviceId }}",
+  "radiusIntroShown": true
+}
