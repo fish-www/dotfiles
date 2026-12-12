@@ -14,23 +14,24 @@
     "npm:pi-subagents"
   ],
   "enabledModels": [
-    "deepseek/deepseek-flash",
-    "openai/gpt-6.2-sol"
+    "openai/gpt-6.3-astra:low",
+    "openai/gpt-6.3-astra:medium",
+    "deepseek/deepseek-flash"
   ],
   "subagents": {
-    "defaultModel": "deepseek/deepseek-flash",
+    "defaultModel": "openai/gpt-6.3-astra:low",
     "agentOverrides": {
       "worker": {
-        "model": "openai/gpt-6.2-sol"
+        "model": "openai/gpt-6.3-astra:medium"
       },
       "reviewer": {
-        "model": "openai/gpt-6.2-sol"
+        "model": "openai/gpt-6.3-astra:medium"
       },
       "oracle": {
-        "model": "openai/gpt-6.2-sol"
+        "model": "openai/gpt-6.3-astra:medium"
       },
       "evidence-auditor": {
-        "model": "openai/gpt-6.2-sol"
+        "model": "openai/gpt-6.3-astra:medium"
       }
     }
   },
