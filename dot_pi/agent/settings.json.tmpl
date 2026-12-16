@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.9.1",
+  "lastChangelogVersion": "1.10.0",
   "defaultProvider": "deepseek",
   "defaultModel": "deepseek-flash",
   "defaultThinkingLevel": "high",
@@ -11,7 +11,13 @@
     "npm:pi-context-view",
     "npm:@narumitw/pi-lsp",
     "https://github.com/ayghri/i-have-adhd",
-    "npm:pi-subagents"
+    "npm:pi-subagents",
+    "npm:pi-web-access",
+    "npm:modern-web-guidance",
+    "npm:context-mode",
+    "npm:pi-rewind",
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:@juicesharp/rpiv-todo"
   ],
   "enabledModels": [
     "openai/gpt-6.3-astra:low",
@@ -28,16 +34,20 @@
         "model": "openai/gpt-6.3-astra:medium"
       },
       "oracle": {
-        "model": "openai/gpt-6.3-astra:medium"
+        "model": "openai/gpt-6.3-astra:high"
       },
       "evidence-auditor": {
-        "model": "openai/gpt-6.3-astra:medium"
+        "model": "openai/gpt-6.3-astra:high"
       }
     }
   },
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "27.0.1",
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0"
+    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "52.1.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:@narumitw/pi-btw\",\"scope\":\"user\"}": "0.67.2",
+    "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.10.0",
+    "{\"source\":\"npm:@narumitw/pi-lsp\",\"scope\":\"user\"}": "0.49.14",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0"
   },
   "deviceId": "{{ .deviceId }}",
   "radiusIntroShown": true

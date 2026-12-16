@@ -84,11 +84,11 @@
 
 | 模型与思考等级（`model`） | 使用场景 |
 |---|---|
-| `deepseek/deepseek-flash` | 常规编码、检索、测试与数据采集 |
-| `openai/gpt-6.3-astra:low` | 一般技术问题与代码审查 |
-| `openai/gpt-6.3-astra:medium` | 复杂故障定位与方案设计 |
-| `openai/gpt-6.3-astra:high` | 多次实验仍无法解决的疑难问题 |
-| `openai/gpt-6.3-astra:xhigh` 或更高（如支持 `:max`） | 仅限重大技术瓶颈，极少使用 |
+| `openai/gpt-6.3-astra:low` | 常规编码、检索、测试与数据采集 |
+| `openai/gpt-6.3-astra:medium` | 一般技术问题与代码审查 |
+| `openai/gpt-6.3-astra:high` | 复杂故障定位与方案设计 |
+| `openai/gpt-6.3-astra:xhigh` | 多次实验仍无法解决的疑难问题 |
+| `openai/gpt-6.3-astra:max` | 仅限重大技术瓶颈，极少使用 |
 
 ### 任务分配
 
