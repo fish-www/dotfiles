@@ -697,6 +697,10 @@ spawn-at-startup "gnome-keyring-daemon" "--start" "--components=secrets"
 window-rule {
     // jetbrains
     match app-id=r#"^jetbrains-.*$"#
+    open-maximized true
+}
+
+window-rule {
     // firefox
     match app-id="firefox-developer-edition"
     // vscode
@@ -708,10 +712,6 @@ window-rule {
 
 // floating
 window-rule {
-    // jetbrains
-    match app-id=r#"^jetbrains-.*$"# title="^欢迎访问 .*$"
-    match app-id=r#"^jetbrains-.*$"# title="^将提交推送到 .*$"
-
     // flclash
     match app-id="com.follow.clash" title="FlClash"
 
