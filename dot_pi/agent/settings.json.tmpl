@@ -22,15 +22,14 @@
     "npm:@llblab/pi-telegram"
   ],
   "enabledModels": [
-    "openai/gpt-6.3-astra:low",
-    "openai/gpt-6.3-astra:medium",
-    "deepseek/deepseek-flash"
+    "deepseek/deepseek-flash",
+    "openai/gpt-6.3-astra:medium"
   ],
   "subagents": {
-    "defaultModel": "openai/gpt-6.3-astra:low",
+    "defaultModel": "deepseek/deepseek-flash",
     "agentOverrides": {
       "worker": {
-        "model": "openai/gpt-6.3-astra:medium"
+        "model": "deepseek/deepseek-flash"
       },
       "reviewer": {
         "model": "openai/gpt-6.3-astra:medium"
