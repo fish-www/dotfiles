@@ -168,24 +168,8 @@ paru -S --needed --noconfirm pnpm
 pnpm install -g --ignore-scripts @earendil-works/pi-coding-agent
 ```
 
-配置了 pi 的别名，默认使用 gondolin，通过别名使用需要先安装 gondolin 和 qemu，参考 [containerization#gondolin](https://pi.dev/docs/latest/containerization#gondolin)
-
-安装 gondolin
-
-```bash
-git clone https://github.com/earendil-works/pi.git
-cd pi
-mkdir ~/.pi/agent/extensions
-cp -R packages/coding-agent/examples/extensions/gondolin ~/.pi/agent/extensions/gondolin
-cd ~/.pi/agent/extensions/gondolin
-npm install --ignore-scripts
-```
-
-安装 qemu
-
-```bash
-paru -S --needed --noconfirm qemu-base
-```
+扩展声明在 `~/.pi/agent/settings.json` 的 `packages` 列表，`chezmoi apply` 后重启 pi 会自动安装。
+本地扩展来自 [pi-extensions](https://github.com/fish-www/pi-extensions)，需另行检出到 `~/develop/src/pi-extensions`。
 
 ## other
 
