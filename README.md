@@ -172,11 +172,24 @@ done
 
 ### qq
 
-使用的是 `linuxqq-nt-bwrap` 包，所以配置了目录映射，手动创建一个 `~/Downloads/QQ` 目录，然后启动 qq，配置下载目录为此目录
+通过 `linuxqq-nt-bwrap` 的 `/usr/bin/qq` 启动。先创建实际目录（不能是符号链接），
+再把 QQ 内的下载目录设为 `~/Downloads/QQ`。要发送的其他文件也先放入该目录。
 
-也可以直接配置成 `~/Downloads`，不过这样会和其他程序下载的文件混在一起，所以还是放子目录了
+```bash
+mkdir -p "$HOME/Downloads/QQ"
+/usr/bin/qq
+```
 
-装了 `linuxqq-wayland-fix-git` 修复剪贴板等问题，运行下面的命令让 qq 直接启动修复版
+`qq-bwrap-flags.conf` 遮盖启动器默认挂载的下载目录和用户运行目录，再开放 QQ 下载子目录、
+当前 Wayland、PulseAudio、PipeWire 和会话 D-Bus 套接字。
+保留会话 D-Bus 是为了打开链接和文件夹，这不等于完全隔离。
+
+启动器会执行配置中的 Shell 表达式，只使用可信配置。路径不能含空白；
+若 XDG 下载路径含空白，可用 `QQ_DOWNLOAD_DIR="$HOME/Downloads" /usr/bin/qq` 启动。
+
+`linuxqq-wayland-fix-git` 用于修复剪贴板等问题。绕过上述启动器时，沙箱规则不生效。
+可用 `QQ_WAYLAND_FIX_QQ=/usr/bin/qq linuxqq-wayland-fix` 指定入口。
+以下命令只切换快捷方式，不会持久化这个环境变量：
 
 ```bash
 linuxqq-wayland-fix install     # 覆盖原生 QQ 快捷方式
