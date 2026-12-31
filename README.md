@@ -45,7 +45,15 @@ chezmoi execute-template '{{ join " " .arch.optional.development.official }}'
 - `archlinuxcn` 是第三方同步源，纯净 Arch 默认没有。先核实仓库、签名和密钥环再按需启用。
   Niri 截图快捷键需要 `mark-shot`，Waybar 点击更新需要 `paru`，雾凇拼音需要 `rime-ice-git`。
 - `external` 表示本地同步库查不到，不等于 AUR。逐项核实来源；若用 paru 安装 AUR 包，
-  先审阅 PKGBUILD 和安装脚本。`.zshrc` 缺少 zimfw 时会联网下载并加载，首次启动前先检查。
+  先审阅 PKGBUILD 和安装脚本。
+- 启动 Zsh 前，安装 `external` 组的 `zimfw`，确认 `/usr/share/zimfw/zimfw.zsh` 可读。
+  `.zshrc` 不再下载管理器，但首次初始化仍可能联网安装 `.zimrc` 中声明的模块。
+
+仅从用户目录版 Zim 切换到系统包时，执行一次以下命令重建缓存，然后重新打开终端：
+
+```bash
+zsh -f -c 'ZIM_HOME=${ZDOTDIR:-${HOME}}/.zim; source /usr/share/zimfw/zimfw.zsh build'
+```
 
 参考：[Core utilities](https://wiki.archlinux.org/title/Core_utilities)、
 [Modern Unix](https://github.com/ibraheemdev/modern-unix)、

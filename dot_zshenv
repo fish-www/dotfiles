@@ -1,11 +1,17 @@
 export EDITOR='nvim'
 
+typeset -U path PATH
+
 # uv
 export PATH="$HOME/.local/bin:$PATH"
 
 # JAVA_HOME
-export JAVA_HOME=/usr/lib/jvm/default
-export PATH=$JAVA_HOME/bin:$PATH
+if [[ -z $JAVA_HOME && -x /usr/lib/jvm/default/bin/javac ]]; then
+  export JAVA_HOME=/usr/lib/jvm/default
+fi
+if [[ -n $JAVA_HOME && -d $JAVA_HOME/bin ]]; then
+  export PATH="$JAVA_HOME/bin:$PATH"
+fi
 
 # pnpm
 export PNPM_HOME="$HOME/.local/share/pnpm"

@@ -21,17 +21,6 @@ zmodule utility
 # for any caveats.
 
 #
-# Prompt
-#
-
-# Exposes how long the last command took to run to prompts.
-zmodule duration-info
-# Exposes git repository status information to prompts.
-zmodule git-info
-# A heavily reduced, ASCII-only version of the Spaceship and Starship prompts.
-zmodule asciiship
-
-#
 # Completion
 #
 
@@ -42,7 +31,7 @@ zmodule zsh-users/zsh-completions --fpath src
 zmodule completion
 
 #
-# Modules that must be initialized last
+# Interactive modules loaded after completion
 #
 
 # Fish-like syntax highlighting for Zsh, must be sourced after completion.
@@ -54,4 +43,5 @@ zmodule zsh-users/zsh-history-substring-search
 # performance: ZSH_AUTOSUGGEST_MANUAL_REBIND=1
 zmodule zsh-users/zsh-autosuggestions
 
+# Prompt
 zmodule romkatv/powerlevel10k
