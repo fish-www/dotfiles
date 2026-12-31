@@ -18,22 +18,43 @@ monitor-all)
   exec mark-shot --all-outputs --fullscreen
   ;;
 window)
-  TMPFILE="$(mktemp --suffix=.png)"
-  cleanup() { rm -f "${TMPFILE}"; }
+  if [[ ${XDG_RUNTIME_DIR:-} != /* ]] ||
+    ! shot_dir=$(mktemp -d "${XDG_RUNTIME_DIR}/mark-shot.XXXXXXXX"); then
+    shot_dir=$(mktemp -d /tmp/mark-shot.XXXXXXXX)
+  fi
+  image="${shot_dir}/window.png"
+  cleanup() {
+    rm -f "${image}"
+    rmdir "${shot_dir}"
+  }
   trap cleanup EXIT
 
-  niri msg action screenshot-window
+  niri msg action screenshot-window --path "${image}"
 
-  # Poll for clipboard data to be ready
-  for _ in $(seq 1 20); do
-    if wl-paste --list-types 2>/dev/null | grep -q "image/png"; then
-      break
+  # Niri writes asynchronously. Check the PNG signature and complete IEND chunk.
+  deadline=$((SECONDS + 5))
+  until [[ -s $image ]] &&
+    [[ $(head -c 8 "$image" | base64) == iVBORw0KGgo= ]] &&
+    [[ $(tail -c 12 "$image" | base64) == AAAAAElFTkSuQmCC ]]; do
+    if (( SECONDS >= deadline )); then
+      echo 'Timed out waiting for a complete window screenshot' >&2
+      exit 1
     fi
     sleep 0.1
   done
 
-  wl-paste --type image/png > "${TMPFILE}"
-  exec mark-shot "${TMPFILE}"
+  # A running editor may receive the path after the launcher exits. Arm the
+  # watch before launching it, and keep the file until a reader accesses it.
+  while IFS= read -r event; do
+    case "$event" in
+    'Setting up watches.') ;;
+    'Watches established.') mark-shot "$image" </dev/null ;;
+    ACCESS) exit 0 ;;
+    *) printf '%s\n' "$event" >&2 ;;
+    esac
+  done < <(LC_ALL=C inotifywait -t 10 -e access,delete_self --format '%e' "$image" 2>&1)
+  echo 'Could not confirm that Mark Shot read the window screenshot' >&2
+  exit 1
   ;;
 
 *)

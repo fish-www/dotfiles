@@ -43,7 +43,8 @@ chezmoi execute-template '{{ join " " .arch.optional.development.official }}'
 清单不自动安装软件，也不限制 chezmoi 应用哪些配置。
 
 - `archlinuxcn` 是第三方同步源，纯净 Arch 默认没有。先核实仓库、签名和密钥环再按需启用。
-  Niri 截图快捷键需要 `mark-shot`，Waybar 点击更新需要 `paru`，雾凇拼音需要 `rime-ice-git`。
+  Niri 截图快捷键需要 `mark-shot`，窗口截图还需 `inotify-tools` 监听文件读取。
+  Waybar 点击更新需要 `paru`，雾凇拼音需要 `rime-ice-git`。
 - `external` 表示本地同步库查不到，不等于 AUR。逐项核实来源；若用 paru 安装 AUR 包，
   先审阅 PKGBUILD 和安装脚本。
 - 启动 Zsh 前，安装 `external` 组的 `zimfw`，确认 `/usr/share/zimfw/zimfw.zsh` 可读。

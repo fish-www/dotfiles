@@ -51,6 +51,7 @@ arch:
         - mako
         - waybar
         - wl-clipboard
+        - inotify-tools
         - brightnessctl
         - playerctl
         - pipewire
@@ -58,9 +59,6 @@ arch:
         - wireplumber
         - libpulse
         - pavucontrol
-        - slurp
-        - grim
-        - satty
         - swayimg
         - qt6ct
         - breeze
