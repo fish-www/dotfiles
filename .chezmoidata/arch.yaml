@@ -45,7 +45,6 @@ arch:
         - libsecret
         - polkit-gnome
         - foot
-        - alacritty
         - fuzzel
         - swaylock
         - libnotify
