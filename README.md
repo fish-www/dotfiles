@@ -59,8 +59,8 @@ Pi 在首次需要设备身份的认证时生成并保存 `deviceId`。
 或 `deviceId` 不是字符串，chezmoi 会报错并停止覆盖该文件。只应用所需目标：
 
 ```bash
-chezmoi diff ~/.config/git/config
-chezmoi apply ~/.config/git/config
+chezmoi diff --parent-dirs ~/.config/git/config
+chezmoi apply --parent-dirs ~/.config/git/config
 ```
 
 准备好全部模板后再运行 `chezmoi diff`，逐项检查覆盖、删除和外部下载，确认后运行 `chezmoi apply`。
@@ -94,8 +94,8 @@ thermalZone = 0
 只预览并应用 Waybar 配置（确认差异后再运行第二条）：
 
 ```bash
-chezmoi diff ~/.config/waybar/config.jsonc
-chezmoi apply ~/.config/waybar/config.jsonc
+chezmoi diff --parent-dirs ~/.config/waybar/config.jsonc
+chezmoi apply --parent-dirs ~/.config/waybar/config.jsonc
 ```
 
 ## usage

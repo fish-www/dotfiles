@@ -1,5 +1,6 @@
-{{ $name := promptStringOnce . "name" "your git user.name" -}}
-{{ $email := promptStringOnce . "email" "your git user.email" -}}
+{{ $user := get (get . "git" | default dict) "user" | default dict -}}
+{{ $name := promptStringOnce $user "name" "your git user.name" -}}
+{{ $email := promptStringOnce $user "email" "your git user.email" -}}
 {{ $w := get . "waybar" | default dict -}}
 {{ $battery := promptBoolOnce $w "battery" "Waybar: show battery" false -}}
 {{ $backlight := promptBoolOnce $w "backlight" "Waybar: show backlight" false -}}
