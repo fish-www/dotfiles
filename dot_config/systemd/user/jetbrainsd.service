@@ -1,5 +1,6 @@
 [Unit]
 Description=JetBrains Daemon
+ConditionFileIsExecutable=%h/.local/share/JetBrains/Daemon/bundles/current/jetbrainsd/bin/jetbrainsd
 # 必须 no：默认会隐式 After=basic.target，和下面的 Before=app.slice 组成依赖环
 DefaultDependencies=no
 After=session.slice
