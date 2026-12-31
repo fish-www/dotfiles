@@ -1,5 +1,4 @@
 {
-  "worktree": true,
   "worktreeBaseDir": "~/worktrees",
   "globalConcurrencyLimit": 6
 }
