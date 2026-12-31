@@ -61,6 +61,7 @@ arch:
         - pavucontrol
         - swayimg
         - dolphin
+        - archlinux-xdg-menu
         - qt6ct
         - breeze
         - breeze-icons
@@ -88,7 +89,6 @@ arch:
         - matugen
         - cava
         - qt6-multimedia-ffmpeg
-        - archlinux-xdg-menu
         - ark
         - mpv
         - firefox-developer-edition

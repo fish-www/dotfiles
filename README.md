@@ -76,7 +76,12 @@ chezmoi apply --parent-dirs ~/.config/git/config
 
 ### 4. 本机检查与验收
 
-- 检查镜像、`locale -a` 和 `LANG`，按需生成 locale；核对 Wayland 输入法和 Qt 环境变量。
+- 检查镜像，核对 Wayland 输入法和 Qt 环境变量。
+- 首次进入 Niri 前，检查 `/etc/locale.gen`，取消 `en_US.UTF-8 UTF-8` 和
+  `zh_CN.UTF-8 UTF-8` 两行的注释，可保留其他 locale。
+  运行 `sudo locale-gen` 生成语言环境，用 `locale -a` 核对 `en_US.utf8` 和 `zh_CN.utf8`。
+  在 `/etc/locale.conf` 中只设置或更新 `LANG=en_US.UTF-8`。
+  重新登录后，运行 `echo "$LANG"` 确认输出为 `en_US.UTF-8`。
 - 检查现有网络服务；只有选用 NetworkManager 且无冲突时才启用它，Waybar 的 `nmtui` 依赖它。
 - `.zshenv` 使用 `$HOME` 设置 `PNPM_HOME`，无需手改。
   试运行 `zsh` 正常后再用 `chsh -s "$(command -v zsh)"` 切换，重新登录生效。
@@ -173,7 +178,8 @@ done
 ### dolphin
 
 - 新初始化的 Qt6ct 配置已选用深色方案。若已有配置，可在 Qt6ct 中手动选择 `darker`。
-- 关于 dolphin 的文件默认打开方式，需要执行：
+- `archlinux-xdg-menu` 提供的 `arch-applications.menu` 与 `XDG_MENU_PREFIX=arch-` 配套。
+  要为 Dolphin 的“打开方式”菜单重建 KDE 服务缓存，运行：
   ```bash
   XDG_MENU_PREFIX=arch- kbuildsycoca6 --noincremental
   ```
