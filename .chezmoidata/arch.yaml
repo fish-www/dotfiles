@@ -8,12 +8,10 @@ arch:
         - git-delta
         - chezmoi
         - openssh
-        - curl
         - wget
         - pacman-contrib
         - networkmanager
         - man-db
-        - less
         - vim
         - neovim
         - zsh
@@ -42,7 +40,6 @@ arch:
         - xdg-desktop-portal-gnome
         - xdg-desktop-portal-gtk
         - gnome-keyring
-        - libsecret
         - polkit-gnome
         - foot
         - fuzzel
@@ -64,11 +61,8 @@ arch:
         - archlinux-xdg-menu
         - qt6ct
         - breeze
-        - breeze-icons
         - gnome-themes-extra
         - ttf-0xproto-nerd
-        - ttf-jetbrains-mono-nerd
-        - otf-font-awesome
         - noto-fonts
         - noto-fonts-emoji
         - noto-fonts-extra
@@ -86,6 +80,8 @@ arch:
       external: [visual-studio-code-bin]
     applications:
       official:
+        - ttf-jetbrains-mono-nerd
+        - otf-font-awesome
         - matugen
         - cava
         - qt6-multimedia-ffmpeg
