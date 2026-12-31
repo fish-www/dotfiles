@@ -130,31 +130,23 @@ chezmoi apply --parent-dirs ~/.config/waybar/config.jsonc
 
 ### tmux
 
-插件用 [tpm](https://github.com/tmux-plugins/tpm) 管理；tpm 本体由 chezmoi 的 [external](https://www.chezmoi.io/reference/special-files/chezmoiexternal-format/) 拉取，插件目录就用 TPM 的默认值 `~/.config/tmux/plugins/`（因为 `~/.config/tmux/tmux.conf` 存在，TPM 会自动选这个路径）
+`chezmoi apply` 通过 external 直接拉取
+[tmux-resurrect](https://github.com/tmux-plugins/tmux-resurrect)
+到 `~/.config/tmux/plugins/tmux-resurrect/`，距上次刷新满 168 小时后再运行会更新。
+只刷新这个插件：`chezmoi apply -R ~/.config/tmux/plugins/tmux-resurrect`。
 
-> 别对 `~/.config/tmux` 跑 `chezmoi add`：那会把 `plugins/` 下的插件 git 仓库一起扫进 dotfiles
+> 别对 `~/.config/tmux` 跑 `chezmoi add`，否则会把 `plugins/` 下的插件仓库纳入 dotfiles。
 
-`chezmoi apply` 只会把 tpm 放好，插件还需要安装一次：
+重启前按 `C-a C-s` 保存会话、窗口、pane 布局和 cwd，重启后进 tmux 按 `C-a C-r` 恢复。
+存档在 `~/.local/share/tmux/resurrect/`，`last` 指向最近一次存档。
 
-进 tmux 后按 `prefix + I`（本仓库 prefix 是 `C-a`）
-
-插件只有 [tmux-resurrect](https://github.com/tmux-plugins/tmux-resurrect)：手动保存/恢复会话、窗口、pane 布局和 cwd。
-
-常用按键：
-
-| 按键 | 作用 |
-| --- | --- |
-| `prefix + C-s` | 保存当前状态 |
-| `prefix + C-r` | 恢复上次保存的状态 |
-| `prefix + I` | 安装新加的插件 |
-| `prefix + U` | 更新插件 |
-| `prefix + M-u` | 删除已移除的插件 |
-
-存档在 `~/.local/share/tmux/resurrect/`，`last` 指向最近一次。重启前按 `prefix + C-s`，重启后进 tmux 按 `prefix + C-r`。
+不再提供 TPM 管理键（`C-a I`、`C-a U`、`C-a M-u`）。
+旧 tmux 服务重载配置后仍可能保留旧键，需启动新服务才能确保不留旧键。
 
 注意：
 
-- 恢复的是布局、cwd 和 pane 的文本快照，不是进程状态；正在跑的编译、REPL 不会接续。`@resurrect-processes` 里的命令（默认列表加上 `ssh`）是恢复时重新执行
+- 恢复的是布局、cwd 和 pane 的文本快照，不是进程状态；正在跑的编译、REPL 不会接续。
+  恢复时会重新执行 `@resurrect-processes` 里的命令（默认列表加上 `ssh`）。
 
 ### niri
 
