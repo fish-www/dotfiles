@@ -224,17 +224,3 @@ pnpm install -g --ignore-scripts @earendil-works/pi-coding-agent
 
 扩展声明在 `~/.pi/agent/settings.json` 的 `packages` 列表，`chezmoi apply` 后重启 pi 会自动安装。
 本地扩展来自 [pi-extensions](https://github.com/fish-www/pi-extensions)，需另行检出到 `~/develop/src/pi-extensions`。
-
-## other
-
-### Wayland ↔ X11 双向剪贴板同步工具
-
-> 解决 linuxqq 剪贴板与其他程序不同步的问题
-
-使用 [clipsync](https://github.com/123hi123/clipsync)
-
-```bash
-paru -S comalot-clipsync-git
-
-systemctl --user enable --now clipsync
-```

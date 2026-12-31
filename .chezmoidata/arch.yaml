@@ -96,4 +96,4 @@ arch:
         - orca
       archlinuxcn: []
       # VMware Workstation 需按新机内核确认配套的头文件和模块。
-      external: [linuxqq-nt-bwrap, linuxqq-wayland-fix-git, comalot-clipsync-git, wechat, vmware-workstation]
+      external: [linuxqq-nt-bwrap, linuxqq-wayland-fix-git, wechat, vmware-workstation]
