@@ -161,14 +161,25 @@ for file in ~/.config/niri/local-config.kdl ~/.config/mako/local.conf; do
 done
 ```
 
+### Fcitx5 与 Qt6ct
+
+请在首次运行 Fcitx5 或 Qt6ct 前执行 `chezmoi apply`。chezmoi 仅在以下文件缺失时
+初始化对应偏好，保留已有文件和符号链接：
+
+- `.config/fcitx5/profile`：输入法列表
+- `.config/fcitx5/conf/rime.conf`：Rime 前端
+- `.config/qt6ct/qt6ct.conf`：Qt6ct 外观与字体
+
 ### dolphin
 
-- 关于 dolphin 的深色模式，需要先启动 qt6ct，配置 color theme 为深色模式的主题
+- 新初始化的 Qt6ct 配置已选用深色方案。若已有配置，可在 Qt6ct 中手动选择 `darker`。
 - 关于 dolphin 的文件默认打开方式，需要执行：
   ```bash
   XDG_MENU_PREFIX=arch- kbuildsycoca6 --noincremental
   ```
-- 若应用默认打开 Nautilus，可将 `inode/directory` 的默认应用改为 Dolphin，避免跳过依赖检查卸载。
+- 仅当 `~/.config/mimeapps.list` 不存在时，才会初始化默认打开方式：
+  文件夹使用 Dolphin，JPEG 和 PNG 图片使用 Swayimg。已有文件和符号链接会保留。
+  如已有配置，可手动执行 `xdg-mime default org.kde.dolphin.desktop inode/directory`。
 
 ### qq
 

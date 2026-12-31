@@ -60,6 +60,7 @@ arch:
         - libpulse
         - pavucontrol
         - swayimg
+        - dolphin
         - qt6ct
         - breeze
         - breeze-icons
@@ -88,7 +89,6 @@ arch:
         - cava
         - qt6-multimedia-ffmpeg
         - archlinux-xdg-menu
-        - dolphin
         - ark
         - mpv
         - firefox-developer-edition

@@ -1,5 +1,11 @@
 README.md
-{{ range list ".config/niri/local-config.kdl" ".config/mako/local.conf" -}}
+{{ range list
+    ".config/niri/local-config.kdl"
+    ".config/mako/local.conf"
+    ".config/mimeapps.list"
+    ".config/fcitx5/profile"
+    ".config/fcitx5/conf/rime.conf"
+    ".config/qt6ct/qt6ct.conf" -}}
 {{ if lstat (joinPath $.chezmoi.destDir .) -}}
 {{ . }}
 {{ end -}}
