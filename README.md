@@ -11,71 +11,91 @@ Cursor: Sweet (24px)
 Terminal: tmux 3.6a
 ```
 
-## install
+## 新机安装（Arch Linux）
 
-### packages
+### 1. 获取配置
 
-```bash
-paru -S --needed --noconfirm pacman-contrib
-```
-
-> 命令行工具参考：
->
-> - [Core utilities](https://wiki.archlinux.org/title/Core_utilities)
-> - [Modern Unix](https://github.com/ibraheemdev/modern-unix)
+从已联网、有 sudo 权限的最小 Arch 开始。用普通用户执行，只迁移配置，不复制个人数据或 `/etc`。
 
 ```bash
-paru -S --needed --noconfirm git vim curl wget \
-    nvim eza git-delta bat btop duf dust gdu tldr \
-    fd jq ripgrep ripgrep-all fzf zoxide \
-    chezmoi \
-    zsh zimfw tmux\
-    fcitx5-rime rime-ice-git fcitx5-configtool \
-    uv thefuck
-```
-
-字体
-
-```bash
-paru -S --needed --noconfirm \
-    ttf-0xproto-nerd ttf-jetbrains-mono-nerd \
-    noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra
-```
-
-> niri
-> 
-> 参考 [Getting Startted](https://niri-wm.github.io/niri/Getting-Started.html)
-
-```bash
-paru -S --needed --noconfirm \
-    niri xwayland-satellite \
-    xdg-desktop-portal-gnome xdg-desktop-portal-gtk \
-    gnome-keyring libsecret \
-    foot fuzzel swaylock \
-    matugen cava qt6-multimedia-ffmpeg \
-    libnotify mako polkit-gnome \
-    waybar ttf-jetbrains-mono-nerd otf-font-awesome \
-    qt6ct breeze breeze-icons gnome-themes-extra \
-    slurp grim satty mark-shot swayimg \
-    archlinux-xdg-menu \
-    linuxqq-wayland-fix-git
-```
-
-### init
-
-使用 chezmoi 同步 dotfiles
-
-> [Use a hosted repo to manage your dotfiles across multiple machines](https://www.chezmoi.io/user-guide/setup/#use-a-hosted-repo-to-manage-your-dotfiles-across-multiple-machines)
-
-```bash
-# 检出
+sudo pacman -Syu --needed git chezmoi git-delta
 chezmoi init https://github.com/fish-www/dotfiles.git
+```
 
-# 检查变更
-chezmoi diff
+### 2. 预览并选包
 
-# 应用变更
-chezmoi apply
+`.chezmoidata/arch.yaml` 按用途筛选，不含内核、引导、微码、显卡和分区方案。
+预览建议组合 `base`、`desktop`、`chinese` 的官方包，全部包名输出在同一行：
+
+```bash
+chezmoi execute-template '{{ range .arch.recommended }}{{ join " " .official }} {{ end }}{{ "\n" }}'
+```
+
+如果只需要一组，改用下面任意一条命令。选装应用时把 `development` 换成 `applications`。
+
+```bash
+chezmoi execute-template '{{ join " " .arch.recommended.desktop.official }}'
+chezmoi execute-template '{{ join " " .arch.optional.development.official }}'
+```
+
+一次只运行一条预览命令。核对后，将单行包名粘到 `sudo pacman -S --needed ` 后，
+检查依赖和冲突再确认。不要直接把模板输出传给 sudo。
+清单不自动安装软件，也不限制 chezmoi 应用哪些配置。
+
+- `archlinuxcn` 是第三方同步源，纯净 Arch 默认没有。先核实仓库、签名和密钥环再按需启用。
+  Niri 截图快捷键需要 `mark-shot`，Waybar 点击更新需要 `paru`，雾凇拼音需要 `rime-ice-git`。
+- `external` 表示本地同步库查不到，不等于 AUR。逐项核实来源；若用 paru 安装 AUR 包，
+  先审阅 PKGBUILD 和安装脚本。`.zshrc` 缺少 zimfw 时会联网下载并加载，首次启动前先检查。
+
+参考：[Core utilities](https://wiki.archlinux.org/title/Core_utilities)、
+[Modern Unix](https://github.com/ibraheemdev/modern-unix)、
+[Niri 入门](https://niri-wm.github.io/niri/Getting-Started.html)。
+
+### 3. 先检查目标，再应用
+
+首次 `chezmoi init` 会询问 Git 姓名、邮箱和 Waybar 硬件选项。
+Pi 在首次需要设备身份的认证时生成并保存 `deviceId`。
+`dot_pi/agent/modify_settings.json` 保留本机 ID，无需在 `[data]` 中填写。若已有设置文件不是有效的 JSON 对象，
+或 `deviceId` 不是字符串，chezmoi 会报错并停止覆盖该文件。只应用所需目标：
+
+```bash
+chezmoi diff ~/.config/git/config
+chezmoi apply ~/.config/git/config
+```
+
+准备好全部模板后再运行 `chezmoi diff`，逐项检查覆盖、删除和外部下载，确认后运行 `chezmoi apply`。
+
+### 4. 本机检查与验收
+
+- 检查镜像、`locale -a` 和 `LANG`，按需生成 locale；核对 Wayland 输入法和 Qt 环境变量。
+- 检查现有网络服务；只有选用 NetworkManager 且无冲突时才启用它，Waybar 的 `nmtui` 依赖它。
+- `.zshenv` 使用 `$HOME` 设置 `PNPM_HOME`，无需手改。
+  试运行 `zsh` 正常后再用 `chsh -s "$(command -v zsh)"` 切换，重新登录生效。
+- 应用时会自动补齐 Niri 和 Mako 缺失的本机文件。运行 `niri validate`，登录桌面后测试终端、
+  中文输入、截图、剪贴板、Waybar 音量及已启用的硬件模块。
+
+#### Waybar 硬件模块
+
+新机 `chezmoi init` 会询问电池 `battery`、背光 `backlight` 和温区 `thermalZone`，
+默认分别为 `false`、`false` 和 `-1`（全部关闭）。重复初始化会复用已保存的选项。
+旧机没有 `[data.waybar]` 时直接应用仍显示电池、背光和温区 1；有此表时，缺项按关闭处理。
+
+用 `rg -H . /sys/class/thermal/thermal_zone*/type` 核对传感器。`thermal_zone0` 对应编号 `0`，
+没有合适的传感器就保留 `-1`。
+在 `~/.config/chezmoi/chezmoi.toml` 中添加或修改此表，例如启用电池和温区 0：
+
+```toml
+[data.waybar]
+battery = true
+backlight = false
+thermalZone = 0
+```
+
+只预览并应用 Waybar 配置（确认差异后再运行第二条）：
+
+```bash
+chezmoi diff ~/.config/waybar/config.jsonc
+chezmoi apply ~/.config/waybar/config.jsonc
 ```
 
 ## usage
@@ -130,9 +150,15 @@ chezmoi apply
 
 ### niri
 
-- 需要手动创建一下 `~/.config/niri/local-config.kdl`，即使没有要写的配置
+Niri 和 Mako 分别 include 以下本机配置。若自动补建未生效，可手动补齐缺失的空文件，
+保留已有文件和符号链接：
 
-  因为在 niri 的 `config.kdl` 中 include 了 `local-config.kdl`，用来存放机器相关的配置，而 niri 要到下个版本才能支持 [可选 include](https://niri-wm.github.io/niri/Configuration%3A-Include.html#optional-includes)
+```bash
+mkdir -p ~/.config/niri ~/.config/mako
+for file in ~/.config/niri/local-config.kdl ~/.config/mako/local.conf; do
+    [ -e "$file" ] || [ -L "$file" ] || (set -C; : > "$file")
+done
+```
 
 ### dolphin
 
@@ -141,10 +167,7 @@ chezmoi apply
   ```bash
   XDG_MENU_PREFIX=arch- kbuildsycoca6 --noincremental
   ```
-- 为了避免某些应用默认使用 nautilus 作为文件管理器，可以卸载 nautilus
-  ```bash
-  pacman -Rdd nautilus
-  ```
+- 若应用默认打开 Nautilus，可将 `inode/directory` 的默认应用改为 Dolphin，避免跳过依赖检查卸载。
 
 ### qq
 
@@ -164,7 +187,7 @@ linuxqq-wayland-fix uninstall   # 恢复原样
 安装 [pi](https://github.com/earendil-works/pi)
 
 ```bash
-paru -S --needed --noconfirm pnpm
+sudo pacman -S --needed pnpm
 pnpm install -g --ignore-scripts @earendil-works/pi-coding-agent
 ```
 

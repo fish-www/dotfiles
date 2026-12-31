@@ -1,3 +1,15 @@
+# chezmoi:modify-template
+{{- $settings := dict -}}
+{{- if or .chezmoi.stdin (stat (joinPath .chezmoi.destDir ".pi/agent/settings.json")) -}}
+  {{- $settings = mustFromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- if not (kindIs "map" $settings) -}}
+  {{- fail "Pi settings.json must be a JSON object" -}}
+{{- end -}}
+{{- $id := get $settings "deviceId" -}}
+{{- if not (kindIs "string" $id) -}}
+  {{- fail "Pi settings.json deviceId must be a string" -}}
+{{- end -}}
 {
   "lastChangelogVersion": "1.11.0",
   "defaultProvider": "qwen-token-plan-individual-cn",
@@ -56,6 +68,8 @@
     "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.72.0",
     "{\"source\":\"npm:@llblab/pi-telegram\",\"scope\":\"user\"}": "0.71.0"
   },
-  "deviceId": "{{ .deviceId }}",
+{{- if $id }}
+  "deviceId": {{ mustToJson $id }},
+{{- end }}
   "radiusIntroShown": true
 }

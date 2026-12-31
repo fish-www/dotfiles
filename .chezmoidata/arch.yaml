@@ -1,0 +1,102 @@
+# 按用途选取，不含机器相关的引导、内核、驱动和磁盘方案。
+# official: core / extra；archlinuxcn: 第三方同步源；external: 本地同步库未核实。
+arch:
+  recommended:
+    base:
+      official:
+        - git
+        - git-delta
+        - chezmoi
+        - openssh
+        - curl
+        - wget
+        - pacman-contrib
+        - networkmanager
+        - man-db
+        - less
+        - vim
+        - neovim
+        - zsh
+        - tmux
+        - fastfetch
+        - eza
+        - bat
+        - btop
+        - duf
+        - dust
+        - gdu
+        - tldr
+        - fd
+        - jq
+        - ripgrep
+        - ripgrep-all
+        - fzf
+        - zoxide
+        - thefuck
+      archlinuxcn: [paru]
+      external: [zimfw]
+    desktop:
+      official:
+        - niri
+        - xwayland-satellite
+        - xdg-desktop-portal-gnome
+        - xdg-desktop-portal-gtk
+        - gnome-keyring
+        - libsecret
+        - polkit-gnome
+        - foot
+        - alacritty
+        - fuzzel
+        - swaylock
+        - libnotify
+        - mako
+        - waybar
+        - wl-clipboard
+        - brightnessctl
+        - playerctl
+        - pipewire
+        - pipewire-pulse
+        - wireplumber
+        - libpulse
+        - pavucontrol
+        - slurp
+        - grim
+        - satty
+        - swayimg
+        - qt6ct
+        - breeze
+        - breeze-icons
+        - gnome-themes-extra
+        - ttf-0xproto-nerd
+        - ttf-jetbrains-mono-nerd
+        - otf-font-awesome
+        - noto-fonts
+        - noto-fonts-emoji
+        - noto-fonts-extra
+      archlinuxcn: [mark-shot]
+      external: []
+    chinese:
+      official: [noto-fonts-cjk, fcitx5, fcitx5-gtk, fcitx5-qt, fcitx5-rime, fcitx5-configtool]
+      archlinuxcn: [rime-ice-git]
+      external: []
+  optional:
+    development:
+      # 按项目选择 JDK 版本；fvm 仅管理版本，Flutter SDK 需另行安装。
+      official: [base-devel, git-lfs, cmake, clang, uv, ruff, nodejs, npm, pnpm, jdk-openjdk, fvm, docker, docker-compose]
+      archlinuxcn: []
+      external: [visual-studio-code-bin]
+    applications:
+      official:
+        - matugen
+        - cava
+        - qt6-multimedia-ffmpeg
+        - archlinux-xdg-menu
+        - dolphin
+        - ark
+        - mpv
+        - firefox-developer-edition
+        - telegram-desktop
+        - orca
+      archlinuxcn: []
+      # VMware Workstation 需按新机内核确认配套的头文件和模块。
+      external: [linuxqq-nt-bwrap, linuxqq-wayland-fix-git, comalot-clipsync-git, wechat, vmware-workstation]

@@ -1,9 +1,19 @@
 {{ $name := promptStringOnce . "name" "your git user.name" -}}
 {{ $email := promptStringOnce . "email" "your git user.email" -}}
+{{ $w := get . "waybar" | default dict -}}
+{{ $battery := promptBoolOnce $w "battery" "Waybar: show battery" false -}}
+{{ $backlight := promptBoolOnce $w "backlight" "Waybar: show backlight" false -}}
+{{ $zone := promptIntOnce $w "thermalZone" "Waybar: thermal zone (-1 disables temperature)" -1 -}}
+{{ if lt $zone -1 }}{{ fail "waybar.thermalZone must be >= -1" }}{{ end -}}
 
 [data.git.user]
     name = {{ $name | quote }}
     email = {{ $email | quote }}
+
+[data.waybar]
+    battery = {{ $battery }}
+    backlight = {{ $backlight }}
+    thermalZone = {{ $zone }}
 
 [diff]
     pager = "delta"

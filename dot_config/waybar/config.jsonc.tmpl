@@ -1,3 +1,15 @@
+{{- /* Keep the original layout until the machine has Waybar settings. */ -}}
+{{- $w := dig "waybar" (dict "battery" true "backlight" true "thermalZone" 1) . -}}
+{{- if not (kindIs "map" $w) }}{{ fail "waybar must be a table" }}{{ end -}}
+{{- $battery := dig "battery" false $w -}}
+{{- $backlight := dig "backlight" false $w -}}
+{{- $zone := dig "thermalZone" -1 $w -}}
+{{- if not (and (kindIs "bool" $battery) (kindIs "bool" $backlight)) }}
+    {{- fail "waybar.battery and waybar.backlight must be booleans" -}}
+{{- end -}}
+{{- if or (not (or (kindIs "int64" $zone) (kindIs "int" $zone))) (lt $zone -1) }}
+    {{- fail "waybar.thermalZone must be an integer >= -1" -}}
+{{- end -}}
 {
     "layer": "top",
     "position": "top",
@@ -8,12 +20,18 @@
     "modules-center": ["clock"],
     "modules-right": [
         "pulseaudio",
+{{- if $backlight }}
         "backlight",
+{{- end }}
         "cpu",
         "memory",
         "disk",
+{{- if ge $zone 0 }}
         "temperature",
+{{- end }}
+{{- if $battery }}
         "battery",
+{{- end }}
         "network",
         "custom/uptime",
         "custom/updates",
@@ -111,16 +129,19 @@
         "on-click": "alacritty -e gdu /",
     },
 
+{{- if ge $zone 0 }}
+
     "temperature": {
         "format": "{icon} {temperatureC}°C",
 	// 因设备而异，查找需要的热区见：
 	// https://github.com/Alexays/Waybar/wiki/Module:-Temperature#finding-your-thermal-zone
-	"thermal-zone": 1,
+	"thermal-zone": {{ $zone }},
 	"interval": 1,
         "critical-threshold": 80,
         "format-icons": ["󱃃", "󰔏", "󱃂"],
         "on-click": "alacritty -e btop",
     },
+{{- end }}
 
     "battery": {
         "format": "{icon} {capacity}%",

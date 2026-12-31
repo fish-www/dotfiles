@@ -1,0 +1,6 @@
+README.md
+{{ range list ".config/niri/local-config.kdl" ".config/mako/local.conf" -}}
+{{ if lstat (joinPath $.chezmoi.destDir .) -}}
+{{ . }}
+{{ end -}}
+{{ end -}}
